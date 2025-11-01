@@ -40,7 +40,7 @@ List running containers:
 docker ps
 ```
 
-Enter the Redis container:
+Enter into the Redis container (You will get <CONTAINER_ID> from docker ps command):
 ```bash
 docker exec -it <CONTAINER_ID> bash
 ```
@@ -55,7 +55,7 @@ redis-cli ping
 ```
 ✅ If you see `PONG`, Redis is working fine.
 
-Enter the Redis CLI:
+Enter into the Redis CLI using following command:
 ```bash
 redis-cli
 ```
@@ -64,17 +64,24 @@ redis-cli
 
 ## 💾 Basic Redis Commands
 
-### Set and Get a String
+### Set a String to redis cache
 ```bash
 set name Govind
+```
+
+### Get a String from redis cache
+```bash
 get name
 ```
 
-### Use Key Patterns
+### Use Key Patterns to set the key(Variables)
 ```bash
 set user:1 Govind
 set user:2 Paresh
+```
 
+### Use Key Patterns to get the values
+```bash
 get user:1
 get user:2
 ```
@@ -84,10 +91,14 @@ get user:2
 set user:1 Govind nx
 ```
 
-### Get or Set Multiple Values
+### Set Multiple Values
 ```bash
-mget user:1 user:2
 mset user:3 govi user:4 john user:5 garge
+```
+
+### Get Multiple Values
+```bash
+mget user:3 user:4 user:5
 ```
 
 Output:
@@ -98,14 +109,46 @@ Output:
 
 ---
 
-## 🔢 Increment and Decrement Values
+## 🔢 Increment Values
+```bash
+
+set count 0
+
+incr count
+
+incr count
+
+get count
+
+```
+
+## 🔢 Decrement Values
 ```bash
 set count 0
-incr count
-get count
-incrby count 100
+
 decr count
+
+decr count
+
+get count
+```
+
+## 🔢 Increment the value by given number
+```bash
+set count 0
+
+incrby count 100
+
+get count
+```
+
+## 🔢 Decrement the value by given number
+```bash
+set count 0
+
 decrby count 50
+
+get count
 ```
 
 ---
@@ -123,16 +166,16 @@ Output:
 
 ---
 
-## 📡 Pub/Sub in Redis
+## 📡 Pub/Sub in Redis (In pub/sub one event can publish and other can subscribe)
 
 ### Subscribe
-In one terminal:
+Open one terminal and execute following command:
 ```bash
 SUBSCRIBE notifications
 ```
 
 ### Publish
-In another terminal:
+Open another terminal and execute following command:
 ```bash
 PUBLISH notifications "hello"
 ```
@@ -275,5 +318,7 @@ You have learned:
 
 ---
 
-**Author:** *Paresh Garge*  
+### 👨‍💻 Author
+
+Created with ❤️ by **Govind Garge**
 **Tech Stack:** Redis • Node.js • Docker • ioredis
