@@ -93,7 +93,7 @@ set user:1 Govind nx
 
 ### Set Multiple Values
 ```bash
-mset user:3 govi user:4 john user:5 garge
+mset user:3 govind user:4 chandrakant user:5 garge
 ```
 
 ### Get Multiple Values
@@ -103,8 +103,9 @@ mget user:3 user:4 user:5
 
 Output:
 ```
-1) "Govind"
-2) "Paresh"
+1) "govind"
+2) "chandrakant"
+2) "garge"
 ```
 
 ---
@@ -154,8 +155,13 @@ get count
 ---
 
 ## 🧱 Working with JSON Data
+
+## 🔢 Set JSON
 ```bash
 JSON.SET newbike $ '["Deimos", {"crashes": 0}, null]'
+```
+## 🔢 get JSON
+```bash
 JSON.GET newbike $
 ```
 
@@ -318,7 +324,9 @@ You have learned:
 
 ---
 
+### Tech Stack: 
+Redis • Node.js • Docker • ioredis
+
 ### 👨‍💻 Author
 
 Created with ❤️ by **Govind Garge**
-**Tech Stack:** Redis • Node.js • Docker • ioredis
